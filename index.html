@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balanced Scorecard Pro</title>
+
+  <!-- ═══ PWA ═══ -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Scorecard">
+  <meta name="theme-color" content="#5b8cf7">
+  <meta name="msapplication-TileColor" content="#0f1117">
+  <meta name="msapplication-TileImage" content="icons/icon-144x144.png">
+
+  <!-- Apple Touch Icons -->
+  <link rel="apple-touch-icon" href="icons/icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192x192.png">
+
+  <!-- Splash screens iOS -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #222636;
+  --surface3: #2a2f45;
+  --border: rgba(255,255,255,0.08);
+  --text: #e8eaf0;
+  --text-muted: #7c8296;
+  --accent: #5b8cf7;
+  --accent2: #a78bfa;
+  --green: #34d399;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --orange: #fb923c;
+
+  --p1: #5b8cf7;   /* Financiera */
+  --p2: #34d399;   /* Cliente */
+  --p3: #a78bfa;   /* Procesos */
+  --p4: #fbbf24;   /* Aprendizaje */
+  --p5: #fb923c;   /* Innovación */
+  --p6: #f472b6;   /* Social / RSE */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* ─── HEADER ─── */
+.app-header {
+  background: linear-gradient(135deg, #0f1117 0%, #1a1d27 50%, #0f1117 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 30px 40px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(20px);
+}
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.brand-text h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--text);
+  letter-spacing: -0.02em;
+}
+.brand-text p { font-size: 0.75rem; color: var(--text-muted); margin-top: 1px; }
+
+.meta-fields {
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+}
+.meta-field {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+}
+.meta-field label { color: var(--text-muted); font-size: 0.7rem; display: block; margin-bottom: 2px; }
+.meta-field span {
+  color: var(--text); font-weight: 500;
+  outline: none; cursor: text;
+  min-width: 80px; display: inline-block;
+}
+.meta-field span:focus { color: var(--accent); }
+
+/* ─── TABS ─── */
+.tabs {
+  display: flex; gap: 0; margin-top: 24px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 12px 20px;
+  font-size: 0.82rem; font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 7px;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.tab-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: currentColor; opacity: 0.5;
+}
+
+/* ─── LAYOUT ─── */
+.app-body { display: flex; min-height: calc(100vh - 130px); }
+
+.sidebar {
+  width: 260px; flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  position: sticky; top: 130px;
+  height: calc(100vh - 130px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface3) transparent;
+}
+
+.main { flex: 1; padding: 28px 32px; overflow-x: hidden; }
+
+/* ─── SIDEBAR ─── */
+.sidebar-section { margin-bottom: 24px; }
+.sidebar-title {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-muted);
+  padding: 0 8px; margin-bottom: 8px;
+}
+
+.gauge-ring {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 16px; background: var(--surface2);
+  border-radius: 16px; margin-bottom: 16px;
+  border: 1px solid var(--border);
+}
+.gauge-svg { width: 110px; height: 110px; }
+.gauge-text { text-align: center; margin-top: 8px; }
+.gauge-score {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.gauge-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+.pillar-mini {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border-radius: 8px;
+  cursor: pointer; transition: background 0.15s;
+  margin-bottom: 4px;
+}
+.pillar-mini:hover { background: var(--surface2); }
+.pillar-mini-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.pillar-mini-name { font-size: 0.78rem; flex: 1; }
+.pillar-mini-score {
+  font-size: 0.78rem; font-weight: 600;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.action-btn {
+  width: 100%; padding: 10px 14px;
+  border-radius: 8px; border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-bottom: 8px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: white;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--surface2); color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--surface3); }
+.btn-danger { background: rgba(248,113,113,0.15); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+.btn-danger:hover { background: rgba(248,113,113,0.25); }
+
+/* ─── CARDS / PANELS ─── */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 18px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+}
+.panel-title {
+  display: flex; align-items: center; gap: 12px;
+  font-weight: 600; font-size: 0.95rem;
+}
+.panel-color-bar {
+  width: 4px; height: 24px; border-radius: 2px; flex-shrink: 0;
+}
+.panel-badge {
+  font-size: 0.7rem; padding: 3px 8px; border-radius: 20px;
+  font-weight: 600; border: 1px solid;
+}
+.panel-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn {
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text-muted); border-radius: 8px;
+  padding: 6px 10px; cursor: pointer; font-size: 0.8rem;
+  transition: all 0.15s;
+}
+.icon-btn:hover { background: var(--surface3); color: var(--text); }
+
+.panel-body { padding: 0; }
+.panel-body.collapsed { display: none; }
+
+/* ─── TABLE ─── */
+.kpi-table { width: 100%; border-collapse: collapse; }
+.kpi-table th {
+  background: var(--surface2);
+  color: var(--text-muted); font-size: 0.7rem;
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 10px 16px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.kpi-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: middle;
+  font-size: 0.85rem;
+}
+.kpi-table tr:last-child td { border-bottom: none; }
+.kpi-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.editable {
+  background: transparent; border: none;
+  color: var(--text); font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem; width: 100%; outline: none;
+  padding: 4px 6px; border-radius: 6px;
+  transition: background 0.15s;
+}
+.editable:hover { background: var(--surface3); }
+.editable:focus { background: rgba(91,140,247,0.12); color: var(--accent); }
+
+.progress-cell { min-width: 120px; }
+.progress-wrap { display: flex; align-items: center; gap: 8px; }
+.progress-bar {
+  flex: 1; height: 6px; background: var(--surface3);
+  border-radius: 3px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; border-radius: 3px;
+  transition: width 0.4s ease;
+}
+.progress-pct {
+  font-size: 0.75rem; font-weight: 600;
+  font-family: 'Space Grotesk', sans-serif;
+  min-width: 36px; text-align: right;
+}
+
+.status-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 20px;
+  font-size: 0.72rem; font-weight: 600; border: 1px solid;
+  cursor: pointer; white-space: nowrap;
+}
+
+.row-actions { display: flex; gap: 4px; }
+.row-btn {
+  background: transparent; border: none; cursor: pointer;
+  color: var(--text-muted); padding: 4px 6px;
+  border-radius: 6px; font-size: 0.85rem;
+  transition: all 0.15s;
+}
+.row-btn:hover { background: var(--surface3); color: var(--text); }
+
+.add-row-btn {
+  width: 100%; padding: 12px; text-align: center;
+  border: 1px dashed rgba(255,255,255,0.12); border-top: none;
+  cursor: pointer; font-size: 0.8rem; color: var(--text-muted);
+  transition: all 0.2s; background: transparent;
+  font-family: 'DM Sans', sans-serif;
+}
+.add-row-btn:hover { background: var(--surface2); color: var(--text); border-color: var(--accent); }
+
+/* ─── TIPS PANEL ─── */
+.tips-panel {
+  background: linear-gradient(135deg, rgba(91,140,247,0.08), rgba(167,139,250,0.08));
+  border: 1px solid rgba(91,140,247,0.2);
+  border-radius: 12px; padding: 16px 18px;
+  margin: 12px 16px 16px;
+}
+.tips-header {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.78rem; font-weight: 600; color: var(--accent);
+  margin-bottom: 10px; cursor: pointer;
+}
+.tips-body { display: none; }
+.tips-body.open { display: block; }
+.tip-item {
+  display: flex; gap: 10px; margin-bottom: 8px;
+  font-size: 0.78rem; line-height: 1.5; color: var(--text-muted);
+}
+.tip-icon { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+
+.benchmark-chips {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+}
+.benchmark-chip {
+  font-size: 0.7rem; padding: 3px 10px; border-radius: 20px;
+  background: var(--surface3); color: var(--text-muted);
+  border: 1px solid var(--border); cursor: pointer;
+  transition: all 0.15s;
+}
+.benchmark-chip:hover {
+  background: rgba(91,140,247,0.15); color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ─── TABS CONTENT ─── */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ─── RESUMEN ─── */
+.summary-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px;
+  text-align: center;
+}
+.summary-card-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.8rem; font-weight: 700;
+  margin-bottom: 4px;
+}
+.summary-card-label { font-size: 0.72rem; color: var(--text-muted); }
+
+.initiative-list { }
+.initiative-item {
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px; margin-bottom: 10px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.initiative-check { font-size: 1.1rem; margin-top: 2px; }
+.initiative-text { flex: 1; font-size: 0.83rem; line-height: 1.5; color: var(--text-muted); }
+.initiative-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+/* ─── GLOBAL RECOMMENDATION ─── */
+.recommendation-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px;
+  text-align: center; margin-bottom: 24px;
+}
+.rec-score {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 4rem; font-weight: 700; line-height: 1;
+  margin-bottom: 8px;
+}
+.rec-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+.rec-phrase { font-size: 1rem; color: var(--text-muted); max-width: 500px; margin: 12px auto 0; line-height: 1.6; }
+
+/* ─── CHART ─── */
+.radar-container {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.radar-container h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; color: var(--text-muted); }
+
+/* ─── HELP/GUIDE ─── */
+.guide-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.guide-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+}
+.guide-card-title {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 600; font-size: 0.9rem; margin-bottom: 12px;
+}
+.guide-card-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.guide-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 8px; }
+.guide-card ul { font-size: 0.78rem; color: var(--text-muted); line-height: 1.8; padding-left: 16px; }
+
+/* ─── NOTIFICATION ─── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 18px;
+  font-size: 0.82rem; color: var(--text);
+  transform: translateY(80px); opacity: 0;
+  transition: all 0.3s; z-index: 9999;
+  display: flex; align-items: center; gap: 10px;
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .app-header { padding: 20px 16px 0; }
+  .main { padding: 20px 16px; }
+}
+@media (max-width: 600px) {
+  .kpi-table thead { display: none; }
+  .kpi-table tr { display: block; background: var(--surface2); border-radius: 10px; margin-bottom: 12px; padding: 4px 0; }
+  .kpi-table td { display: flex; justify-content: space-between; align-items: center; border: none; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .kpi-table td:last-child { border: none; }
+  .kpi-table td::before { content: attr(data-label); font-size: 0.7rem; color: var(--text-muted); font-weight: 600; flex-shrink: 0; margin-right: 12px; }
+}
+@media print {
+  /* Ocultar elementos de UI */
+  .sidebar, .tabs, .print-hide,
+  .add-row-btn, .row-actions, .icon-btn,
+  .tips-panel, #install-banner, .toast { display: none !important; }
+
+  /* Reset general para impresión */
+  *, *::before, *::after { box-sizing: border-box !important; }
+  html, body { background: #fff !important; color: #111 !important; margin: 0 !important; padding: 0 !important; font-size: 11pt; }
+
+  /* Header compacto */
+  .app-header {
+    position: relative !important;
+    background: #1a1d27 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    padding: 16px 24px 12px !important;
+    border-bottom: 3px solid #5b8cf7 !important;
+    margin-bottom: 16px;
+  }
+  .brand-text h1 { color: #fff !important; font-size: 16pt !important; }
+  .brand-text p { color: #aaa !important; }
+  .meta-fields { display: flex !important; flex-wrap: wrap; gap: 8px; }
+  .meta-field { background: rgba(255,255,255,0.1) !important; border-radius: 6px !important; padding: 6px 12px !important; }
+  .meta-field label { color: #aaa !important; font-size: 7pt !important; }
+  .meta-field span { color: #fff !important; font-size: 9pt !important; }
+
+  /* Layout */
+  .app-body { display: block !important; }
+  .main { padding: 0 24px !important; }
+  .tab-content { display: block !important; }
+  #tab-kpis, #tab-resumen, #tab-guia { display: none !important; }
+  #tab-dashboard { display: block !important; }
+
+  /* Panels */
+  .panel {
+    background: #fff !important;
+    border: 1.5px solid #ddd !important;
+    border-radius: 8px !important;
+    margin-bottom: 14px !important;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .panel-header {
+    background: #f5f5f5 !important;
+    border-bottom: 1px solid #ddd !important;
+    padding: 10px 14px !important;
+  }
+  .panel-color-bar { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .panel-title { color: #111 !important; font-size: 11pt !important; }
+  .panel-badge {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-size: 9pt !important;
+  }
+  .panel-body { display: block !important; }
+
+  /* Tabla */
+  .kpi-table { width: 100% !important; border-collapse: collapse !important; }
+  .kpi-table th {
+    background: #2c3e50 !important;
+    color: #fff !important;
+    font-size: 8pt !important;
+    padding: 7px 10px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .kpi-table td { padding: 7px 10px !important; border-bottom: 1px solid #eee !important; font-size: 9pt !important; color: #111 !important; }
+  .kpi-table tr:nth-child(even) td { background: #f9f9f9 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  /* Inputs dentro de tabla */
+  .editable { color: #111 !important; background: transparent !important; font-size: 9pt !important; }
+
+  /* Progress bar */
+  .progress-bar { background: #eee !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .progress-fill { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .progress-pct { font-size: 8pt !important; }
+
+  /* Status pills */
+  .status-pill {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-size: 8pt !important;
+    padding: 2px 8px !important;
+  }
+
+  /* Resumen global al final */
+  .pdf-summary {
+    display: block !important;
+    background: #1a1d27 !important;
+    color: #fff !important;
+    border-radius: 10px !important;
+    padding: 20px 24px !important;
+    margin-top: 20px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    page-break-inside: avoid;
+  }
+
+  /* Footer PDF */
+  .pdf-footer {
+    display: block !important;
+    text-align: center;
+    font-size: 8pt;
+    color: #999;
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+    margin-top: 16px;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 12mm 12mm;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div class="app-header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon">🎯</div>
+      <div class="brand-text">
+        <h1>Balanced Scorecard Pro</h1>
+        <p>Sistema de Gestión Estratégica Integral</p>
+      </div>
+    </div>
+    <div class="meta-fields">
+      <div class="meta-field">
+        <label>Empresa</label>
+        <span contenteditable="true" id="empresa">Mi Empresa</span>
+      </div>
+      <div class="meta-field">
+        <label>Periodo</label>
+        <span contenteditable="true" id="periodo">Q1 – 2026</span>
+      </div>
+      <div class="meta-field">
+        <label>Responsable</label>
+        <span contenteditable="true" id="responsable">Responsable</span>
+      </div>
+      <div class="meta-field">
+        <label>Última actualización</label>
+        <span id="lastUpdate">—</span>
+      </div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('dashboard')">📊 Dashboard</div>
+    <div class="tab" onclick="switchTab('kpis')">📋 KPIs & Metas</div>
+    <div class="tab" onclick="switchTab('resumen')">📈 Resumen Visual</div>
+    <div class="tab" onclick="switchTab('guia')">💡 Guía & Consejos</div>
+  </div>
+</div>
+
+<!-- ═══ BODY ═══ -->
+<div class="app-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Cumplimiento Global</div>
+      <div class="gauge-ring">
+        <svg class="gauge-svg" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+          <circle id="gauge-arc" cx="60" cy="60" r="50" fill="none"
+            stroke="url(#gaugeGrad)" stroke-width="10"
+            stroke-linecap="round"
+            stroke-dasharray="314" stroke-dashoffset="314"
+            transform="rotate(-90 60 60)"
+            style="transition: stroke-dashoffset 0.6s ease"/>
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5b8cf7"/>
+              <stop offset="100%" stop-color="#a78bfa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="gauge-text">
+          <div class="gauge-score" id="sidebar-score">0%</div>
+          <div class="gauge-label" id="sidebar-status">Calculando...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Por Perspectiva</div>
+      <div id="pillar-nav"></div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Acciones</div>
+      <button class="action-btn btn-primary" onclick="exportPDF()">📄 Descargar PDF</button>
+      <button class="action-btn btn-secondary" onclick="exportJSON()">💾 Guardar copia</button>
+      <button class="action-btn btn-secondary" onclick="importJSON()">📂 Restaurar copia</button>
+      <button class="action-btn btn-secondary" onclick="switchTab('resumen')">📈 Ver gráfico</button>
+      <button class="action-btn btn-danger" onclick="resetAll()">🗑️ Reiniciar todo</button>
+      <input type="file" id="fileInput" accept=".json,.txt" style="display:none" onchange="loadFile(event)">
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ══ TAB: DASHBOARD ══ -->
+    <div id="tab-dashboard" class="tab-content active">
+      <div id="pillars-container"></div>
+    </div>
+
+    <!-- ══ TAB: KPIs ══ -->
+    <div id="tab-kpis" class="tab-content">
+      <div id="kpi-summary-grid" class="summary-grid"></div>
+      <h2 style="font-size:1rem;font-weight:600;margin-bottom:16px;color:var(--text-muted);">Vista consolidada de todos los indicadores</h2>
+      <div class="panel">
+        <table class="kpi-table" id="kpi-full-table">
+          <thead>
+            <tr>
+              <th>Perspectiva</th>
+              <th>Objetivo</th>
+              <th>Indicador</th>
+              <th>Meta</th>
+              <th>Actual</th>
+              <th>% Cumpl.</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="kpi-full-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ TAB: RESUMEN ══ -->
+    <div id="tab-resumen" class="tab-content">
+      <div class="recommendation-card">
+        <div class="rec-label">Cumplimiento Estratégico Global</div>
+        <div class="rec-score" id="rec-score">—</div>
+        <div class="rec-phrase" id="rec-phrase">Completa los indicadores para ver tu diagnóstico estratégico.</div>
+      </div>
+
+      <div class="radar-container" style="margin-bottom:20px">
+        <h3>📡 RADAR ESTRATÉGICO — Rendimiento por Perspectiva</h3>
+        <canvas id="radarChart" width="420" height="420" style="max-width:420px"></canvas>
+      </div>
+
+      <h3 style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;font-weight:600;">INICIATIVAS RECOMENDADAS</h3>
+      <div class="initiative-list" id="initiatives-list"></div>
+    </div>
+
+    <!-- ══ TAB: GUÍA ══ -->
+    <div id="tab-guia" class="tab-content">
+      <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:6px;">💡 Guía Completa del Cuadro de Mando Integral</h2>
+      <p style="color:var(--text-muted);font-size:0.82rem;margin-bottom:20px;">Aprende a usar cada perspectiva, cómo establecer metas SMART y mejores prácticas de gestión estratégica.</p>
+      <div class="guide-grid" id="guide-content"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DATA MODEL
+// ══════════════════════════════════════════════════════════════
+const PILLARS = [
+  {
+    id: 'financiera', label: '1. Perspectiva Financiera', color: '#5b8cf7',
+    icon: '💰',
+    description: 'Mide el desempeño económico y la creación de valor para accionistas.',
+    tips: [
+      'Establece metas de crecimiento de ingresos entre 10–25% anual según industria.',
+      'El margen EBITDA saludable varía: 15–20% manufactura, 20–30% software, 5–10% retail.',
+      'Controla el flujo de caja, no solo las ganancias. Muchas empresas rentables quiebran por iliquidez.',
+      'Usa el ROE (Retorno sobre Capital) para comparar con empresas similares del sector.',
+      'El CAC (Costo de Adquisición de Cliente) nunca debe superar el 30% del LTV del cliente.',
+    ],
+    benchmarks: ['ROE > 15%', 'Margen neto > 10%', 'Ratio corriente > 1.5', 'D/E < 1.0'],
+    rows: []
+  },
+  {
+    id: 'cliente', label: '2. Perspectiva del Cliente', color: '#34d399',
+    icon: '🤝',
+    description: 'Evalúa cómo perciben los clientes la propuesta de valor de la empresa.',
+    tips: [
+      'Un NPS > 50 se considera excelente; entre 0–30 hay área de mejora significativa.',
+      'Reducir el Churn Rate un 5% puede aumentar las ganancias entre 25–95%.',
+      'El tiempo de primera respuesta ideal en soporte B2B es < 4 horas, B2C < 1 hora.',
+      'Implementa "voz del cliente" (VoC): encuestas post-compra, entrevistas trimestrales.',
+      'El Customer Effort Score (CES) es tan importante como el NPS en retención.',
+    ],
+    benchmarks: ['NPS > 50', 'CSAT > 85%', 'Churn < 5%/mes', 'Retención > 80%'],
+    rows: []
+  },
+  {
+    id: 'procesos', label: '3. Procesos Internos', color: '#a78bfa',
+    icon: '⚙️',
+    description: 'Analiza la eficiencia y calidad de los procesos clave del negocio.',
+    tips: [
+      'Aplica Lean Six Sigma: reduce defectos (< 3.4 por millón = nivel Six Sigma).',
+      'El tiempo de ciclo ideal debe ser ≤ 60–70% del tiempo disponible para absorber variación.',
+      'Una tasa de defectos > 2% indica necesidad urgente de revisar control de calidad.',
+      'Automatiza procesos repetitivos que superan 4 horas/semana por persona.',
+      'El OEE (Efectividad Global del Equipo) ideal en manufactura es > 85%.',
+    ],
+    benchmarks: ['OEE > 85%', 'Defectos < 1%', 'Tiempo ciclo -10%/año', 'Tiempo entrega < 3 días'],
+    rows: []
+  },
+  {
+    id: 'aprendizaje', label: '4. Aprendizaje y Crecimiento', color: '#fbbf24',
+    icon: '🌱',
+    description: 'Mide la capacidad de la organización para innovar, aprender y crecer.',
+    tips: [
+      'Empresas con alto compromiso del empleado tienen 21% más productividad (Gallup).',
+      'Invierte al menos el 2–3% de la nómina en capacitación para mantener competitividad.',
+      'El eNPS (Employee NPS) es la métrica más predictiva de rotación voluntaria.',
+      'Rotación > 15% anual es señal de alarma; el costo de reemplazar un empleado = 6–12 meses de salario.',
+      'Crea un plan de carrera visible: el 76% de los empleados que renuncian lo hacen por falta de crecimiento.',
+    ],
+    benchmarks: ['eNPS > 30', 'Capacitación > 40h/año', 'Rotación < 10%', 'Compromiso > 70%'],
+    rows: []
+  }
+];
+
+// ══════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════
+let state = JSON.parse(JSON.stringify(PILLARS)); // deep clone
+
+// ══════════════════════════════════════════════════════════════
+// CALCULATIONS
+// ══════════════════════════════════════════════════════════════
+function calcRowPct(meta, actual, inv) {
+  const m = parseFloat(meta); const a = parseFloat(actual);
+  if (!m || isNaN(a)) return 0;
+  let p = inv ? (m / a) * 100 : (a / m) * 100;
+  return Math.min(Math.round(p), 110);
+}
+
+function calcPillarScore(pillar) {
+  if (!pillar.rows.length) return 0;
+  const sum = pillar.rows.reduce((acc, r) => acc + calcRowPct(r.meta, r.actual, r.inv), 0);
+  return Math.round(sum / pillar.rows.length);
+}
+
+function calcGlobalScore() {
+  const scores = state.map(p => calcPillarScore(p));
+  return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+}
+
+function getStatusFromPct(pct) {
+  if (pct >= 90) return { key: 'ok', label: '✅ Cumplido', bg: 'rgba(52,211,153,0.15)', color: '#34d399', border: 'rgba(52,211,153,0.3)' };
+  if (pct >= 65) return { key: 'warn', label: '⚠️ En proceso', bg: 'rgba(251,191,36,0.15)', color: '#fbbf24', border: 'rgba(251,191,36,0.3)' };
+  return { key: 'crit', label: '🔴 Crítico', bg: 'rgba(248,113,113,0.15)', color: '#f87171', border: 'rgba(248,113,113,0.3)' };
+}
+
+function getProgressColor(pct) {
+  if (pct >= 90) return '#34d399';
+  if (pct >= 65) return '#fbbf24';
+  return '#f87171';
+}
+
+// ══════════════════════════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════════════════════════
+function render() {
+  renderDashboard();
+  renderSidebar();
+  renderKPITab();
+  renderRadar();
+  renderRecommendation();
+  renderInitiatives();
+}
+
+function renderDashboard() {
+  const container = document.getElementById('pillars-container');
+  container.innerHTML = '';
+  state.forEach((pillar, pi) => {
+    const score = calcPillarScore(pillar);
+    const st = getStatusFromPct(score);
+
+    const panel = document.createElement('div');
+    panel.className = 'panel';
+    panel.innerHTML = `
+      <div class="panel-header" onclick="togglePanel(${pi})">
+        <div class="panel-title">
+          <div class="panel-color-bar" style="background:${pillar.color}"></div>
+          <span>${pillar.icon} ${pillar.label}</span>
+        </div>
+        <div class="panel-actions">
+          <span class="panel-badge" style="color:${st.color};background:${st.bg};border-color:${st.border}">${score}%</span>
+          <div class="icon-btn" onclick="event.stopPropagation();addRow(${pi})">+ Agregar KPI</div>
+          <span id="chevron-${pi}" style="color:var(--text-muted);font-size:0.9rem">▼</span>
+        </div>
+      </div>
+      <div class="panel-body" id="panel-body-${pi}">
+        <div class="tips-panel">
+          <div class="tips-header" onclick="toggleTips(${pi})">
+            <span>💡</span>
+            <span>Tips & Benchmarks para esta perspectiva</span>
+            <span style="margin-left:auto;font-size:0.9rem" id="tips-chevron-${pi}">▶</span>
+          </div>
+          <div class="tips-body" id="tips-body-${pi}">
+            ${pillar.tips.map(t => `<div class="tip-item"><span class="tip-icon">→</span><span>${t}</span></div>`).join('')}
+            <div class="benchmark-chips">
+              <strong style="font-size:0.7rem;color:var(--text-muted);margin-right:4px">Benchmarks:</strong>
+              ${pillar.benchmarks.map(b => `<span class="benchmark-chip" onclick="applyBenchmark(${pi}, '${b}')">${b}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+        <table class="kpi-table">
+          <thead>
+            <tr>
+              <th>Objetivo Estratégico</th>
+              <th>Indicador / KPI</th>
+              <th>Meta</th>
+              <th>Actual</th>
+              <th class="progress-cell">Avance</th>
+              <th>Estado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tbody-${pi}"></tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow(${pi})">＋ Agregar indicador</button>
+      </div>
+    `;
+    container.appendChild(panel);
+    renderRows(pi);
+  });
+}
+
+function renderRows(pi) {
+  const tbody = document.getElementById(`tbody-${pi}`);
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  state[pi].rows.forEach((row, ri) => {
+    const pct = calcRowPct(row.meta, row.actual, row.inv);
+    const st = getStatusFromPct(pct);
+    const fillColor = getProgressColor(pct);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td data-label="Objetivo"><input class="editable" value="${row.obj}" onchange="updateRow(${pi},${ri},'obj',this.value)" onblur="updateRow(${pi},${ri},'obj',this.value)"></td>
+      <td data-label="Indicador"><input class="editable" value="${row.ind}" onchange="updateRow(${pi},${ri},'ind',this.value)"></td>
+      <td data-label="Meta"><input class="editable" style="width:80px" value="${row.meta}" onchange="updateRow(${pi},${ri},'meta',this.value)" oninput="liveUpdate(${pi},${ri},'meta',this.value)"></td>
+      <td data-label="Actual"><input class="editable" style="width:80px" value="${row.actual}" onchange="updateRow(${pi},${ri},'actual',this.value)" oninput="liveUpdate(${pi},${ri},'actual',this.value)"></td>
+      <td data-label="Avance" class="progress-cell">
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="fill-${pi}-${ri}" style="width:${pct}%;background:${fillColor}"></div></div>
+          <span class="progress-pct" id="pct-${pi}-${ri}" style="color:${fillColor}">${pct}%</span>
+        </div>
+      </td>
+      <td data-label="Estado">
+        <span class="status-pill" id="pill-${pi}-${ri}" style="background:${st.bg};color:${st.color};border-color:${st.border}" onclick="cycleStatus(${pi},${ri})">${st.label}</span>
+      </td>
+      <td>
+        <div class="row-actions">
+          <button class="row-btn" title="${row.inv ? 'Métrica inversa activada' : 'Métrica directa'}" onclick="toggleInv(${pi},${ri})" style="color:${row.inv ? '#fbbf24' : 'var(--text-muted)'}" title="Alternar métrica inversa">↕</button>
+          <button class="row-btn" onclick="deleteRow(${pi},${ri})" title="Eliminar">✕</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderSidebar() {
+  const nav = document.getElementById('pillar-nav');
+  nav.innerHTML = '';
+  const global = calcGlobalScore();
+  state.forEach(p => {
+    const sc = calcPillarScore(p);
+    const color = getProgressColor(sc);
+    nav.innerHTML += `<div class="pillar-mini" onclick="scrollToPillar('${p.id}')">
+      <div class="pillar-mini-dot" style="background:${p.color}"></div>
+      <span class="pillar-mini-name">${p.icon} ${p.label.split('.')[1].trim().substring(0,18)}</span>
+      <span class="pillar-mini-score" style="color:${color}">${sc}%</span>
+    </div>`;
+  });
+  // Gauge
+  document.getElementById('sidebar-score').textContent = global + '%';
+  const arc = document.getElementById('gauge-arc');
+  const offset = 314 - (314 * Math.min(global, 100) / 100);
+  arc.style.strokeDashoffset = offset;
+  const st = getStatusFromPct(global);
+  document.getElementById('sidebar-status').textContent = global >= 90 ? 'Excelente 🏆' : global >= 70 ? 'Regular ⚠️' : 'Crítico 🔴';
+  document.getElementById('sidebar-score').style.background = `linear-gradient(135deg, ${st.color}, ${st.color}aa)`;
+  document.getElementById('sidebar-score').style.webkitBackgroundClip = 'text';
+}
+
+function renderKPITab() {
+  const tbody = document.getElementById('kpi-full-tbody');
+  tbody.innerHTML = '';
+  let ok=0, warn=0, crit=0, total=0;
+  state.forEach(p => {
+    p.rows.forEach(r => {
+      const pct = calcRowPct(r.meta, r.actual, r.inv);
+      const st = getStatusFromPct(pct);
+      total++;
+      if(st.key==='ok') ok++;
+      else if(st.key==='warn') warn++;
+      else crit++;
+      tbody.innerHTML += `<tr>
+        <td><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:${p.color};display:inline-block"></span><span style="font-size:0.75rem;color:var(--text-muted)">${p.icon} ${p.label.split(' ').slice(1).join(' ')}</span></span></td>
+        <td>${r.obj}</td>
+        <td>${r.ind}</td>
+        <td style="font-family:'Space Grotesk',sans-serif;font-weight:600">${r.meta}</td>
+        <td style="font-family:'Space Grotesk',sans-serif;font-weight:600">${r.actual}</td>
+        <td><span style="color:${getProgressColor(pct)};font-family:'Space Grotesk',sans-serif;font-weight:700">${pct}%</span></td>
+        <td><span class="status-pill" style="background:${st.bg};color:${st.color};border-color:${st.border}">${st.label}</span></td>
+      </tr>`;
+    });
+  });
+  // Summary cards
+  const grid = document.getElementById('kpi-summary-grid');
+  const global = calcGlobalScore();
+  grid.innerHTML = `
+    <div class="summary-card"><div class="summary-card-value" style="color:${getProgressColor(global)}">${global}%</div><div class="summary-card-label">Cumplimiento global</div></div>
+    <div class="summary-card"><div class="summary-card-value" style="color:var(--green)">${ok}</div><div class="summary-card-label">KPIs cumplidos</div></div>
+    <div class="summary-card"><div class="summary-card-value" style="color:var(--yellow)">${warn}</div><div class="summary-card-label">En proceso</div></div>
+    <div class="summary-card"><div class="summary-card-value" style="color:var(--red)">${crit}</div><div class="summary-card-label">KPIs críticos</div></div>
+    <div class="summary-card"><div class="summary-card-value" style="color:var(--accent)">${total}</div><div class="summary-card-label">Total indicadores</div></div>
+  `;
+}
+
+function renderRecommendation() {
+  const global = calcGlobalScore();
+  const el = document.getElementById('rec-score');
+  const phrase = document.getElementById('rec-phrase');
+  el.textContent = global + '%';
+  el.style.background = `linear-gradient(135deg, ${getProgressColor(global)}, ${getProgressColor(global)}88)`;
+  el.style.webkitBackgroundClip = 'text';
+  el.style.webkitTextFillColor = 'transparent';
+  if (global >= 90) phrase.textContent = '🏆 Desempeño EXCELENTE. Estás cumpliendo los objetivos estratégicos en todas las perspectivas. Enfócate en mantener la consistencia y elevar las metas para el próximo periodo.';
+  else if (global >= 75) phrase.textContent = '👍 Desempeño BUENO. La estrategia avanza bien pero hay oportunidades de mejora. Pon atención especial a las perspectivas en amarillo antes de que escalen a críticas.';
+  else if (global >= 55) phrase.textContent = '⚠️ Desempeño REGULAR. Hay brechas importantes entre metas y resultados. Convoca una revisión estratégica urgente y establece planes de acción concretos por perspectiva.';
+  else phrase.textContent = '🚨 Estado CRÍTICO. El cumplimiento está muy por debajo de lo esperado. Es necesaria una revisión profunda de la estrategia, recursos y procesos. Considera apoyo externo especializado.';
+}
+
+function renderInitiatives() {
+  const container = document.getElementById('initiatives-list');
+  container.innerHTML = '';
+  const criticals = [];
+  state.forEach(p => {
+    const sc = calcPillarScore(p);
+    if (sc < 75) criticals.push({ pillar: p, score: sc });
+  });
+  criticals.sort((a, b) => a.score - b.score);
+  if (criticals.length === 0) {
+    container.innerHTML = `<div class="initiative-item"><span class="initiative-check">🏆</span><div class="initiative-text"><strong>¡Todas las perspectivas están en buen rumbo!</strong>Considera elevar las metas para el próximo ciclo estratégico para seguir creciendo.</div></div>`;
+    return;
+  }
+  const actions = {
+    financiera: 'Realiza un análisis de rentabilidad por línea de producto. Identifica y elimina costos no estratégicos. Revisa tu modelo de precios.',
+    cliente: 'Implementa encuestas NPS automatizadas post-venta. Crea un programa de lealtad. Capacita al equipo de atención al cliente.',
+    procesos: 'Mapea el flujo de valor (VSM) para identificar cuellos de botella. Implementa tableros Kanban y metodología 5S.',
+    aprendizaje: 'Lanza un programa de formación interna. Crea planes de carrera individuales. Realiza encuestas de clima organizacional.',
+    innovacion: 'Establece un comité de innovación. Asigna presupuesto dedicado a proyectos piloto. Implementa metodología Lean Startup.',
+    rse: 'Realiza una auditoría de impacto ambiental. Establece metas de reducción de emisiones. Involucra al equipo en iniciativas comunitarias.'
+  };
+  criticals.forEach(({ pillar, score }) => {
+    const st = getStatusFromPct(score);
+    container.innerHTML += `
+      <div class="initiative-item">
+        <span class="initiative-check">${score < 50 ? '🚨' : '⚠️'}</span>
+        <div class="initiative-text">
+          <strong>${pillar.icon} ${pillar.label} — ${score}% de cumplimiento</strong>
+          ${actions[pillar.id] || 'Revisa los indicadores y establece un plan de acción específico.'}
+        </div>
+      </div>`;
+  });
+}
+
+let radarAnimFrame;
+function renderRadar() {
+  const canvas = document.getElementById('radarChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width; const h = canvas.height;
+  const cx = w / 2; const cy = h / 2;
+  const r = Math.min(w, h) / 2 - 50;
+  const n = state.length;
+  const scores = state.map(p => Math.min(calcPillarScore(p), 100) / 100);
+  const colors = state.map(p => p.color);
+  const labels = state.map(p => p.icon + ' ' + p.label.split('.')[1].trim().split(' ').slice(0, 2).join(' '));
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Grid circles
+  for (let i = 1; i <= 5; i++) {
+    ctx.beginPath();
+    for (let j = 0; j < n; j++) {
+      const angle = (j / n) * Math.PI * 2 - Math.PI / 2;
+      const x = cx + r * (i / 5) * Math.cos(angle);
+      const y = cy + r * (i / 5) * Math.sin(angle);
+      j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.stroke();
+    // Label
+    ctx.fillStyle = 'rgba(255,255,255,0.15)';
+    ctx.font = '9px DM Sans';
+    ctx.fillText((i * 20) + '%', cx + 4, cy - r * (i / 5) + 3);
+  }
+
+  // Axes
+  for (let j = 0; j < n; j++) {
+    const angle = (j / n) * Math.PI * 2 - Math.PI / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + r * Math.cos(angle), cy + r * Math.sin(angle));
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.stroke();
+  }
+
+  // Data polygon
+  ctx.beginPath();
+  scores.forEach((s, j) => {
+    const angle = (j / n) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + r * s * Math.cos(angle);
+    const y = cy + r * s * Math.sin(angle);
+    j === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+  grad.addColorStop(0, 'rgba(91,140,247,0.35)');
+  grad.addColorStop(1, 'rgba(167,139,250,0.15)');
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.strokeStyle = '#5b8cf7';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Points + labels
+  scores.forEach((s, j) => {
+    const angle = (j / n) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + r * s * Math.cos(angle);
+    const y = cy + r * s * Math.sin(angle);
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, Math.PI * 2);
+    ctx.fillStyle = colors[j];
+    ctx.fill();
+    ctx.strokeStyle = '#0f1117';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Labels
+    const lx = cx + (r + 28) * Math.cos(angle);
+    const ly = cy + (r + 28) * Math.sin(angle);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.font = 'bold 10px DM Sans';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(labels[j], lx, ly);
+
+    // Score label near point
+    ctx.fillStyle = colors[j];
+    ctx.font = 'bold 11px Space Grotesk';
+    const psl = Math.round(s * 100) + '%';
+    const offset = s > 0.5 ? 14 : -14;
+    ctx.fillText(psl, x + offset * Math.cos(angle), y + offset * Math.sin(angle));
+  });
+}
+
+function renderGuide() {
+  const container = document.getElementById('guide-content');
+  const guides = [
+    { icon: '🎯', color: '#5b8cf7', title: '¿Qué es el BSC?',
+      content: 'El Balanced Scorecard (CMI) es un sistema de gestión estratégica creado por Kaplan y Norton en 1992. Traduce la visión y estrategia de una organización en un conjunto de objetivos e indicadores medibles desde cuatro perspectivas tradicionales (ahora ampliadas a 6 en esta versión).',
+      points: ['Conecta la visión con la acción diaria', 'Equilibra indicadores financieros y no financieros', 'Facilita la comunicación estratégica', 'Permite revisión y ajuste periódico'] },
+    { icon: '📏', color: '#34d399', title: 'Metas SMART',
+      content: 'Una meta efectiva debe cumplir 5 criterios. Sin metas bien definidas, el scorecard pierde su poder.',
+      points: ['S – Específica: ¿qué exactamente se quiere lograr?', 'M – Medible: ¿cómo se sabrá que se logró?', 'A – Alcanzable: ¿es realista dado el contexto?', 'R – Relevante: ¿impacta en la estrategia?', 'T – Temporal: ¿cuándo debe lograrse?'] },
+    { icon: '🔄', color: '#a78bfa', title: 'Ciclo de Revisión',
+      content: 'Para que el BSC sea efectivo, necesita un proceso de revisión disciplinado y recurrente.',
+      points: ['Diario: monitoreo de KPIs operativos críticos', 'Semanal: revisión de indicadores en rojo', 'Mensual: análisis de tendencias y ajustes tácticos', 'Trimestral: revisión estratégica completa', 'Anual: rediseño de objetivos y metas'] },
+    { icon: '⚖️', color: '#fbbf24', title: 'Métricas Inversas',
+      content: 'Algunos indicadores son inversos: un valor MENOR es mejor (ej. días de entrega, tasa de defectos, rotación de empleados). Usa el botón ↕ en cada fila para marcarlo como inverso.',
+      points: ['Tiempo de ciclo (menos = mejor)', 'Tasa de defectos (menos = mejor)', 'Rotación de personal (menos = mejor)', 'Días de inventario (menos = mejor)', 'Quejas de clientes (menos = mejor)'] },
+    { icon: '🏗️', color: '#fb923c', title: 'Cascada Estratégica',
+      content: 'El BSC debe cascadearse desde el nivel corporativo hasta equipos individuales para alinear toda la organización.',
+      points: ['Nivel 1: BSC Corporativo (Directivos)', 'Nivel 2: BSC por Unidad de Negocio', 'Nivel 3: BSC por Departamento / Equipo', 'Nivel 4: OKRs individuales alineados', 'Alineación = mayor efectividad organizacional'] },
+    { icon: '📡', color: '#f472b6', title: 'KPIs vs KRIs vs PIs',
+      content: 'No todos los indicadores son iguales. Entender la diferencia ayuda a elegir los correctos.',
+      points: ['KPI (Key Performance Indicator): mide el desempeño actual en factores críticos', 'KRI (Key Result Indicator): refleja resultados pasados (ej. rentabilidad anual)', 'PI (Performance Indicator): indica qué hacer, no qué tan bien (ej. encuestas satisfacción)', 'Usa máximo 5–7 KPIs por perspectiva para mantener el foco'] },
+  ];
+  container.innerHTML = guides.map(g => `
+    <div class="guide-card">
+      <div class="guide-card-title">
+        <div class="guide-card-icon" style="background:${g.color}22;color:${g.color}">${g.icon}</div>
+        <span>${g.title}</span>
+      </div>
+      <p>${g.content}</p>
+      <ul>${g.points.map(p => `<li>${p}</li>`).join('')}</ul>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════════════════════════════
+// INTERACTIONS
+// ══════════════════════════════════════════════════════════════
+function updateRow(pi, ri, field, val) {
+  state[pi].rows[ri][field] = val;
+  const pct = calcRowPct(state[pi].rows[ri].meta, state[pi].rows[ri].actual, state[pi].rows[ri].inv);
+  const fill = document.getElementById(`fill-${pi}-${ri}`);
+  const pctEl = document.getElementById(`pct-${pi}-${ri}`);
+  const pill = document.getElementById(`pill-${pi}-${ri}`);
+  if (fill && pctEl && pill) {
+    const color = getProgressColor(pct);
+    fill.style.width = pct + '%';
+    fill.style.background = color;
+    pctEl.textContent = pct + '%';
+    pctEl.style.color = color;
+    const st = getStatusFromPct(pct);
+    pill.textContent = st.label;
+    pill.style.background = st.bg;
+    pill.style.color = st.color;
+    pill.style.borderColor = st.border;
+  }
+  updatePillarBadge(pi);
+  renderSidebar();
+  renderKPITab();
+  renderRecommendation();
+  renderInitiatives();
+  renderRadar();
+  markUpdated();
+}
+
+function liveUpdate(pi, ri, field, val) {
+  state[pi].rows[ri][field] = val;
+  updateRow(pi, ri, field, val);
+}
+
+function toggleInv(pi, ri) {
+  state[pi].rows[ri].inv = !state[pi].rows[ri].inv;
+  renderRows(pi);
+  renderSidebar();
+  renderKPITab();
+  renderRadar();
+  showToast(state[pi].rows[ri].inv ? '↕ Métrica inversa activada (menor = mejor)' : '↑ Métrica directa activada (mayor = mejor)');
+}
+
+function cycleStatus(pi, ri) {
+  showToast('💡 El estado se calcula automáticamente según Meta vs Actual');
+}
+
+function addRow(pi) {
+  state[pi].rows.push({ obj: 'Nuevo objetivo', ind: 'Nuevo indicador', meta: '100', actual: '0', inv: false });
+  renderRows(pi);
+  updatePillarBadge(pi);
+  renderSidebar();
+  renderKPITab();
+  renderRadar();
+  showToast('✅ KPI agregado. Edita los campos directamente.');
+}
+
+function deleteRow(pi, ri) {
+  if (state[pi].rows.length <= 1) { showToast('⚠️ Necesitas al menos un KPI por perspectiva'); return; }
+  state[pi].rows.splice(ri, 1);
+  renderRows(pi);
+  updatePillarBadge(pi);
+  renderSidebar();
+  renderKPITab();
+  renderRadar();
+  showToast('🗑️ Indicador eliminado');
+}
+
+function updatePillarBadge(pi) {
+  const score = calcPillarScore(state[pi]);
+  const st = getStatusFromPct(score);
+  const badges = document.querySelectorAll(`.panel:nth-child(${pi+1}) .panel-badge`);
+  badges.forEach(b => {
+    b.textContent = score + '%';
+    b.style.color = st.color;
+    b.style.background = st.bg;
+    b.style.borderColor = st.border;
+  });
+}
+
+function togglePanel(pi) {
+  const body = document.getElementById(`panel-body-${pi}`);
+  const chev = document.getElementById(`chevron-${pi}`);
+  body.classList.toggle('collapsed');
+  chev.textContent = body.classList.contains('collapsed') ? '▶' : '▼';
+}
+
+function toggleTips(pi) {
+  const body = document.getElementById(`tips-body-${pi}`);
+  const chev = document.getElementById(`tips-chevron-${pi}`);
+  body.classList.toggle('open');
+  chev.textContent = body.classList.contains('open') ? '▼' : '▶';
+}
+
+function applyBenchmark(pi, bench) {
+  showToast(`💡 Benchmark referencial: ${bench} — Ajusta tu meta según el contexto de tu empresa.`);
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    const ids = ['dashboard','kpis','resumen','guia'];
+    t.classList.toggle('active', ids[i] === id);
+  });
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (id === 'resumen') { renderRadar(); renderRecommendation(); renderInitiatives(); }
+  if (id === 'kpis') renderKPITab();
+}
+
+function scrollToPillar(id) {
+  switchTab('dashboard');
+  setTimeout(() => {
+    const panels = document.querySelectorAll('.panel');
+    const idx = state.findIndex(p => p.id === id);
+    if (panels[idx]) panels[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 50);
+}
+
+function markUpdated() {
+  document.getElementById('lastUpdate').textContent = '✅ ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+  saveToStorage();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ══════════════════════════════════════════════════════════════
+// SISTEMA DE GUARDADO ROBUSTO
+// Triple capa: localStorage + IndexedDB + cookie
+// Funciona en navegador, WebIntoApp y PWA
+// ══════════════════════════════════════════════════════════════
+const STORAGE_KEY = 'scorecard_pro_v1';
+
+// ─── Obtener datos actuales como objeto ───
+function getCurrentData() {
+  return {
+    empresa: document.getElementById('empresa').textContent.trim(),
+    periodo: document.getElementById('periodo').textContent.trim(),
+    responsable: document.getElementById('responsable').textContent.trim(),
+    pillars: JSON.parse(JSON.stringify(state)),
+    savedAt: new Date().toISOString(),
+    version: 1
+  };
+}
+
+// ─── GUARDAR en todas las capas disponibles ───
+function saveToStorage() {
+  const data = getCurrentData();
+  const json = JSON.stringify(data);
+
+  // Capa 1: localStorage
+  try { localStorage.setItem(STORAGE_KEY, json); } catch(e) {}
+
+  // Capa 2: sessionStorage (respaldo inmediato)
+  try { sessionStorage.setItem(STORAGE_KEY, json); } catch(e) {}
+
+  // Capa 3: IndexedDB (más persistente, sobrevive limpieza de caché)
+  saveToIDB(json);
+
+  // Capa 4: Cookie comprimida (últimos datos, máx 4kb)
+  try {
+    const mini = JSON.stringify({ p: state.map(p => ({ id: p.id, rows: p.rows })), e: data.empresa, pe: data.periodo, r: data.responsable });
+    if (mini.length < 3800) {
+      document.cookie = `${STORAGE_KEY}=${encodeURIComponent(mini)};max-age=31536000;path=/;SameSite=Lax`;
+    }
+  } catch(e) {}
+
+  const el = document.getElementById('lastUpdate');
+  if (el) el.textContent = '✅ Guardado ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+}
+
+// ─── IndexedDB helpers ───
+function saveToIDB(json) {
+  try {
+    const req = indexedDB.open('ScoreCardProDB', 1);
+    req.onupgradeneeded = e => e.target.result.createObjectStore('data');
+    req.onsuccess = e => {
+      try {
+        const tx = e.target.result.transaction('data', 'readwrite');
+        tx.objectStore('data').put(json, STORAGE_KEY);
+      } catch(err) {}
+    };
+  } catch(e) {}
+}
+
+function loadFromIDB(callback) {
+  try {
+    const req = indexedDB.open('ScoreCardProDB', 1);
+    req.onupgradeneeded = e => e.target.result.createObjectStore('data');
+    req.onsuccess = e => {
+      try {
+        const tx = e.target.result.transaction('data', 'readonly');
+        const getReq = tx.objectStore('data').get(STORAGE_KEY);
+        getReq.onsuccess = () => callback(getReq.result || null);
+        getReq.onerror = () => callback(null);
+      } catch(err) { callback(null); }
+    };
+    req.onerror = () => callback(null);
+  } catch(e) { callback(null); }
+}
+
+// ─── CARGAR desde cualquier capa disponible ───
+function loadFromStorage(callback) {
+  // Intentar localStorage primero
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) { const d = JSON.parse(raw); if (d && d.pillars && d.pillars.length > 0) { callback(d); return; } }
+  } catch(e) {}
+
+  // Intentar sessionStorage
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (raw) { const d = JSON.parse(raw); if (d && d.pillars && d.pillars.length > 0) { callback(d); return; } }
+  } catch(e) {}
+
+  // Intentar IndexedDB
+  loadFromIDB(raw => {
+    if (raw) {
+      try {
+        const d = JSON.parse(raw);
+        if (d && d.pillars && d.pillars.length > 0) { callback(d); return; }
+      } catch(e) {}
+    }
+
+    // Intentar cookie
+    try {
+      const match = document.cookie.match(new RegExp(STORAGE_KEY + '=([^;]+)'));
+      if (match) {
+        const mini = JSON.parse(decodeURIComponent(match[1]));
+        if (mini && mini.p) {
+          // Reconstruir state desde cookie mini
+          const restored = PILLARS.map(base => {
+            const saved = mini.p.find(x => x.id === base.id);
+            return saved ? { ...base, rows: saved.rows } : base;
+          });
+          callback({ pillars: restored, empresa: mini.e, periodo: mini.pe, responsable: mini.r });
+          return;
+        }
+      }
+    } catch(e) {}
+
+    callback(null); // nada guardado
+  });
+}
+
+// ─── Aplicar datos cargados al estado ───
+function applyLoadedData(data) {
+  if (!data) return false;
+  try {
+    if (data.pillars && data.pillars.length > 0) {
+      // Fusionar: preservar tips/benchmarks de PILLARS, restaurar solo rows del usuario
+      state = PILLARS.map(base => {
+        const saved = data.pillars.find(p => p.id === base.id);
+        return saved
+          ? { ...base, rows: saved.rows || [] }
+          : { ...base, rows: [] };
+      });
+      if (data.empresa) document.getElementById('empresa').textContent = data.empresa;
+      if (data.periodo) document.getElementById('periodo').textContent = data.periodo;
+      if (data.responsable) document.getElementById('responsable').textContent = data.responsable;
+      return true;
+    }
+  } catch(e) {}
+  return false;
+}
+
+// ─── EXPORTAR copia de seguridad ───
+function exportJSON() {
+  const data = getCurrentData();
+  const json = JSON.stringify(data, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const nombre = `scorecard-${(data.empresa||'empresa').replace(/\s+/g,'_')}-${(data.periodo||'periodo').replace(/[\s–-]+/g,'_')}.json`;
+
+  // Intentar descarga directa
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    showToast('💾 Copia descargada. Guárdala en Google Drive o WhatsApp.');
+    return;
+  } catch(e) {}
+
+  // Fallback: mostrar el JSON para copiar manualmente (útil en APK)
+  showBackupModal(json, nombre);
+}
+
+function showBackupModal(json, nombre) {
+  const existing = document.getElementById('backup-modal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'backup-modal';
+  modal.style.cssText = `position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px`;
+  modal.innerHTML = `
+    <div style="background:#1a1d27;border:1px solid rgba(91,140,247,0.4);border-radius:20px;padding:24px;max-width:480px;width:100%;max-height:80vh;overflow-y:auto">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div style="font-weight:700;font-size:1rem;color:#e8eaf0">💾 Copia de Seguridad</div>
+        <button onclick="document.getElementById('backup-modal').remove()" style="background:rgba(255,255,255,0.1);border:none;color:#aaa;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:1rem">✕</button>
+      </div>
+      <p style="font-size:0.8rem;color:#7c8296;margin-bottom:12px;line-height:1.5">
+        Copia todo el texto de abajo → pégalo en un <strong style="color:#e8eaf0">archivo de texto (.txt)</strong> o en <strong style="color:#e8eaf0">WhatsApp/Notas</strong> para guardarlo.
+      </p>
+      <textarea id="backup-text" readonly style="width:100%;height:180px;background:#0f1117;color:#5b8cf7;border:1px solid rgba(91,140,247,0.3);border-radius:10px;padding:12px;font-size:0.7rem;font-family:monospace;resize:none;line-height:1.4">${json}</textarea>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button onclick="copyBackup()" style="flex:1;background:linear-gradient(135deg,#5b8cf7,#a78bfa);color:white;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif">📋 Copiar todo</button>
+        <button onclick="shareBackup('${nombre}')" style="flex:1;background:#222636;color:#e8eaf0;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:12px;font-weight:600;cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif">📤 Compartir</button>
+      </div>
+      <p style="font-size:0.72rem;color:#7c8296;margin-top:10px;text-align:center">Para restaurar: botón "📂 Restaurar copia" → pega el texto</p>
+    </div>`;
+  document.body.appendChild(modal);
+  setTimeout(() => { try { document.getElementById('backup-text').select(); } catch(e){} }, 100);
+}
+
+function copyBackup() {
+  try {
+    const text = document.getElementById('backup-text').value;
+    navigator.clipboard.writeText(text).then(() => showToast('✅ Copiado al portapapeles')).catch(() => {
+      document.getElementById('backup-text').select();
+      document.execCommand('copy');
+      showToast('✅ Copiado');
+    });
+  } catch(e) { showToast('Selecciona el texto manualmente y copia'); }
+}
+
+async function shareBackup(nombre) {
+  const text = document.getElementById('backup-text').value;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: 'Scorecard Backup', text: text });
+    } else {
+      copyBackup();
+    }
+  } catch(e) { copyBackup(); }
+}
+
+// ─── IMPORTAR copia ───
+function importJSON() {
+  // Mostrar modal con opción de pegar texto O seleccionar archivo
+  const existing = document.getElementById('import-modal');
+  if (existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'import-modal';
+  modal.style.cssText = `position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px`;
+  modal.innerHTML = `
+    <div style="background:#1a1d27;border:1px solid rgba(52,211,153,0.3);border-radius:20px;padding:24px;max-width:480px;width:100%">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <div style="font-weight:700;font-size:1rem;color:#e8eaf0">📂 Restaurar Copia</div>
+        <button onclick="document.getElementById('import-modal').remove()" style="background:rgba(255,255,255,0.1);border:none;color:#aaa;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:1rem">✕</button>
+      </div>
+      <p style="font-size:0.8rem;color:#7c8296;margin-bottom:12px;line-height:1.5">Pega aquí el texto de tu copia de seguridad:</p>
+      <textarea id="import-text" placeholder='Pega aquí tu copia (empieza con { "empresa":...)' style="width:100%;height:160px;background:#0f1117;color:#34d399;border:1px solid rgba(52,211,153,0.3);border-radius:10px;padding:12px;font-size:0.72rem;font-family:monospace;resize:none;line-height:1.4"></textarea>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button onclick="restoreFromText()" style="flex:1;background:linear-gradient(135deg,#34d399,#5b8cf7);color:white;border:none;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif">✅ Restaurar</button>
+        <button onclick="document.getElementById('fileInput').click()" style="flex:1;background:#222636;color:#e8eaf0;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:12px;font-weight:600;cursor:pointer;font-size:0.85rem;font-family:'DM Sans',sans-serif">📁 Abrir archivo</button>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+function restoreFromText() {
+  const text = document.getElementById('import-text')?.value?.trim();
+  if (!text) { showToast('⚠️ Pega primero tu copia de seguridad'); return; }
+  try {
+    const data = JSON.parse(text);
+    if (applyLoadedData(data)) {
+      render();
+      saveToStorage();
+      document.getElementById('import-modal')?.remove();
+      showToast('✅ ¡Datos restaurados correctamente!');
+    } else { showToast('❌ El texto no parece una copia válida'); }
+  } catch(e) { showToast('❌ Texto inválido. ¿Copiaste todo el contenido?'); }
+}
+
+function loadFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (applyLoadedData(data)) {
+        render();
+        saveToStorage();
+        document.getElementById('import-modal')?.remove();
+        showToast('📂 ¡Archivo cargado y restaurado correctamente!');
+      } else { showToast('❌ El archivo no contiene datos válidos'); }
+    } catch { showToast('❌ Archivo inválido'); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function resetAll() {
+  if (!confirm('¿Reiniciar TODO? Esto borrará tu progreso guardado. ¿Seguro?')) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  try { sessionStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  try { document.cookie = `${STORAGE_KEY}=;max-age=0;path=/`; } catch(e) {}
+  state = JSON.parse(JSON.stringify(PILLARS));
+  render();
+  showToast('🔄 Datos restablecidos a valores iniciales');
+}
+
+// ══════════════════════════════════════════════════════════════
+// EXPORTAR PDF PROFESIONAL
+// ══════════════════════════════════════════════════════════════
+function exportPDF() {
+  // Preparar datos del resumen para el PDF
+  const global = calcGlobalScore();
+  const scoreEl = document.getElementById('pdf-score');
+  const phraseEl = document.getElementById('pdf-phrase');
+  const pillarEl = document.getElementById('pdf-pillar-scores');
+  const dateEl = document.getElementById('pdf-date');
+  const summaryBlock = document.getElementById('pdf-summary');
+  const footerBlock = document.querySelector('.pdf-footer');
+
+  if (scoreEl) scoreEl.textContent = global + '%';
+  if (dateEl) dateEl.textContent = new Date().toLocaleDateString('es-MX', { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' });
+
+  let phrase = '';
+  if (global >= 90) phrase = '¡Excelente desempeño! Se cumplen los objetivos estratégicos en todas las perspectivas.';
+  else if (global >= 75) phrase = 'Buen desempeño. La estrategia avanza bien con oportunidades de mejora en algunas áreas.';
+  else if (global >= 55) phrase = 'Desempeño regular. Existen brechas importantes que requieren planes de acción inmediatos.';
+  else phrase = 'Estado crítico. Se requiere revisión profunda de la estrategia y asignación de recursos.';
+  if (phraseEl) phraseEl.textContent = phrase;
+
+  // Scores por perspectiva
+  if (pillarEl) {
+    pillarEl.innerHTML = state.map(p => {
+      const sc = calcPillarScore(p);
+      const color = getProgressColor(sc);
+      return `<div style="display:flex;align-items:center;gap:8px;font-size:8.5pt">
+        <span style="width:10px;height:10px;border-radius:50%;background:${p.color};display:inline-block;flex-shrink:0"></span>
+        <span style="color:#ccc;flex:1">${p.icon} ${p.label.split('.')[1].trim()}</span>
+        <span style="color:${color};font-weight:700;font-family:'Space Grotesk',sans-serif">${sc}%</span>
+      </div>`;
+    }).join('');
+  }
+
+  // Mostrar bloques PDF
+  if (summaryBlock) summaryBlock.style.display = 'block';
+  if (footerBlock) footerBlock.style.display = 'block';
+
+  // Abrir todos los paneles para que se vean en el PDF
+  const allBodies = document.querySelectorAll('.panel-body');
+  const wasCollapsed = [];
+  allBodies.forEach((b, i) => {
+    wasCollapsed[i] = b.classList.contains('collapsed');
+    b.classList.remove('collapsed');
+  });
+
+  // Pequeño delay para que el DOM se actualice antes de imprimir
+  setTimeout(() => {
+    window.print();
+
+    // Restaurar estado original después de imprimir
+    setTimeout(() => {
+      allBodies.forEach((b, i) => { if (wasCollapsed[i]) b.classList.add('collapsed'); });
+      if (summaryBlock) summaryBlock.style.display = 'none';
+      if (footerBlock) footerBlock.style.display = 'none';
+    }, 500);
+  }, 150);
+
+  showToast('📄 Preparando PDF... En el diálogo elige "Guardar como PDF"');
+}
+
+// ══════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════
+window.onload = () => {
+  renderGuide();
+  loadFromStorage(data => {
+    if (applyLoadedData(data)) {
+      render();
+      document.getElementById('lastUpdate').textContent = '✅ Progreso restaurado';
+      setTimeout(() => showToast('✅ Tu progreso fue restaurado automáticamente'), 600);
+    } else {
+      render();
+      saveToStorage();
+      document.getElementById('lastUpdate').textContent = '✅ Listo';
+    }
+  });
+};
+</script>
+<!-- ═══ BLOQUE RESUMEN PDF (solo visible al imprimir) ═══ -->
+<div class="pdf-summary" id="pdf-summary" style="display:none">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+    <div>
+      <div style="font-size:9pt;color:#aaa;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">Cumplimiento Estratégico Global</div>
+      <div id="pdf-score" style="font-size:32pt;font-weight:700;color:#5b8cf7;line-height:1">—</div>
+      <div id="pdf-phrase" style="font-size:9pt;color:#ccc;margin-top:6px;max-width:420px;line-height:1.5"></div>
+    </div>
+    <div id="pdf-pillar-scores" style="display:flex;flex-direction:column;gap:5px;min-width:200px"></div>
+  </div>
+</div>
+
+<div class="pdf-footer" style="display:none">
+  Generado con Balanced Scorecard Pro · <span id="pdf-date"></span>
+</div>
+
+<!-- ═══ BOTÓN PDF FLOTANTE (móvil) ═══ -->
+<button id="fab-pdf" onclick="exportPDF()" class="print-hide" style="
+  position:fixed; bottom:24px; right:24px;
+  background:linear-gradient(135deg,#5b8cf7,#a78bfa);
+  color:white; border:none; border-radius:16px;
+  padding:14px 20px; font-size:0.85rem; font-weight:700;
+  cursor:pointer; z-index:999;
+  box-shadow:0 4px 20px rgba(91,140,247,0.4);
+  display:flex; align-items:center; gap:8px;
+  font-family:'DM Sans',sans-serif;
+  transition: transform 0.2s, box-shadow 0.2s;
+" onmouseenter="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(91,140,247,0.5)'"
+   onmouseleave="this.style.transform='';this.style.boxShadow='0 4px 20px rgba(91,140,247,0.4)'">
+  📄 Descargar PDF
+</button>
+
+</body>
+</html>
+<script>
+// ═══════════════════════════════════════════════
+// PWA — Service Worker + Install Prompt
+// ═══════════════════════════════════════════════
+let deferredPrompt = null;
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('[PWA] SW registrado ✅', reg.scope))
+      .catch(err => console.warn('[PWA] SW error:', err));
+  });
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(showInstallBanner, 2000);
+});
+
+window.addEventListener('appinstalled', () => {
+  showToast('🎉 ¡App instalada exitosamente en tu dispositivo!');
+  hideInstallBanner();
+});
+
+function showInstallBanner() {
+  if (document.getElementById('install-banner')) return;
+  const banner = document.createElement('div');
+  banner.id = 'install-banner';
+  banner.style.cssText = `position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(135deg,#1a1d27,#222636);border:1px solid rgba(91,140,247,0.5);
+    border-radius:16px;padding:16px 20px;display:flex;align-items:center;gap:14px;
+    z-index:9998;box-shadow:0 8px 32px rgba(0,0,0,0.5);max-width:340px;width:90%;
+    animation:pwaSlide 0.4s ease`;
+  banner.innerHTML = `
+    <style>@keyframes pwaSlide{from{opacity:0;transform:translateX(-50%) translateY(24px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}</style>
+    <div style="font-size:2rem">📱</div>
+    <div style="flex:1">
+      <div style="font-weight:600;font-size:0.88rem;color:#e8eaf0;margin-bottom:3px">Instalar como App</div>
+      <div style="font-size:0.75rem;color:#7c8296;line-height:1.4">Úsala offline directo desde tu pantalla de inicio, sin Play Store</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+      <button onclick="installPWA()" style="background:linear-gradient(135deg,#5b8cf7,#a78bfa);color:white;border:none;border-radius:8px;padding:8px 14px;font-size:0.78rem;font-weight:600;cursor:pointer">Instalar ✨</button>
+      <button onclick="hideInstallBanner()" style="background:transparent;color:#7c8296;border:none;font-size:0.72rem;cursor:pointer">Ahora no</button>
+    </div>`;
+  document.body.appendChild(banner);
+}
+
+function hideInstallBanner() {
+  const b = document.getElementById('install-banner');
+  if (b) { b.style.opacity='0'; b.style.transform='translateX(-50%) translateY(20px)'; setTimeout(()=>b.remove(),300); }
+}
+
+async function installPWA() {
+  if (!deferredPrompt) {
+    showToast('ℹ️ En Chrome: menú (⋮) → "Añadir a pantalla de inicio"');
+    return;
+  }
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  if (outcome === 'accepted') showToast('🎉 ¡Instalando Scorecard Pro en tu celular!');
+  deferredPrompt = null;
+  hideInstallBanner();
+}
+</script>
